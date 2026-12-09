@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Woods Hole Transportation logo">
+<defs><clipPath id="c"><circle cx="60" cy="60" r="50"/></clipPath></defs>
+<circle cx="60" cy="60" r="58" fill="#0b2545"/>
+<circle cx="60" cy="60" r="53" fill="none" stroke="#f7b500" stroke-width="3"/>
+<g clip-path="url(#c)">
+<rect width="120" height="120" fill="#0b2545"/>
+<rect y="64" width="120" height="60" fill="#0e6f93"/>
+<path d="M0 74 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V120 H0z" fill="#1d93b8"/>
+<path d="M0 88 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V120 H0z" fill="#0b2545"/>
+<g><path d="M52 66 L54 30 H66 L68 66z" fill="#ffffff"/><path d="M53.2 50 H66.8 L66.4 58 H53.6z" fill="#d6342c"/><rect x="51" y="26" width="18" height="5" fill="#0b2545" stroke="#fff" stroke-width="1"/><path d="M53 26 a7 7 0 0 1 14 0z" fill="#f7b500"/><path d="M60 14 l5 6 h-10z" fill="#ffffff"/></g>
+</g>
+<g clip-path="url(#c)"><g fill="#f7b500"><rect x="10" y="94" width="10" height="7"/><rect x="30" y="94" width="10" height="7"/><rect x="50" y="94" width="10" height="7"/><rect x="70" y="94" width="10" height="7"/><rect x="90" y="94" width="10" height="7"/><rect x="110" y="94" width="10" height="7"/></g>
+<g fill="#ffffff"><rect x="20" y="101" width="10" height="7"/><rect x="40" y="101" width="10" height="7"/><rect x="60" y="101" width="10" height="7"/><rect x="80" y="101" width="10" height="7"/><rect x="100" y="101" width="10" height="7"/><rect x="0" y="101" width="10" height="7"/></g></g>
+</svg>

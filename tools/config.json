@@ -1,0 +1,14 @@
+{
+  "brand": "Woods Hole Transportation",
+  "operator": "Falmouth Taxi",
+  "phone_display": "(774) 247-5263",
+  "phone_tel": "+17742475263",
+  "email": "falmouthtaxima@gmail.com",
+  "base_url": "https://platinum00001.github.io/woods-hole-transportation",
+  "api_url": "https://oiousqgzqcjanikglkxl.supabase.co/functions/v1/woods-hole-transportation-api",
+  "supabase_publishable_key": "sb_publishable_IJHa5taHcttV2DSZq45fWQ_bVbRDbA2",
+  "facebook": "",
+  "instagram": "",
+  "google_business": "",
+  "_notes": "Only PUBLIC values here. Phone is the Cape Island Cafe line (774) 247-5263 that the Falmouth Transport Facebook Page already uses; swap when a dedicated line exists. Social links blank = hidden."
+}

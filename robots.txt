@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://platinum00001.github.io/woods-hole-transportation/sitemap.xml
