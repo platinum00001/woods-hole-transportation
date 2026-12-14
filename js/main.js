@@ -38,4 +38,20 @@ Array.prototype.forEach.call(forms,function(f){
     .then(function(){btn.disabled=false;btn.textContent=old;});
   });
 });
+// fare estimate (dollar result only; the rate is applied internally and never shown)
+var eg=document.getElementById("est-go");
+if(eg){var eo=document.getElementById("est-out"),emi=document.getElementById("est-mi"),eti=document.getElementById("est-ti");
+function geo(q){return fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=-71.2,42.0,-69.9,41.4&q="+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(j){if(!j[0])throw new Error("nf");return [+j[0].lon,+j[0].lat];});}
+function route(a,b){return fetch("https://router.project-osrm.org/route/v1/driving/"+a.join(",")+";"+b.join(",")+"?overview=false").then(function(r){return r.json();}).then(function(j){if(!j.routes||!j.routes[0])throw new Error("nr");return j.routes[0].distance/1609.344;});}
+function show(mi){var c=Math.round((3+3.75*mi)*100),off=eti.checked;if(off)c=Math.round(c*0.75);eo.textContent="$"+(c/100).toFixed(2)+" est. "+(off?"with 25% community discount":"· final fare by meter");}
+eti.addEventListener("change",function(){eo.textContent="";});
+eg.addEventListener("click",function(){
+  var mi=parseFloat(emi.value);
+  if(mi>0){show(mi);return;}
+  var f=document.getElementById("req-from").value.trim(),t=document.getElementById("req-to").value.trim();
+  if(!f||!t){eo.textContent="Enter the trip miles, or fill in pickup and drop-off in the form.";return;}
+  eo.textContent="Working it out…";eg.disabled=true;
+  Promise.all([geo(f),geo(t)]).then(function(p){return route(p[0],p[1]);}).then(function(m){emi.value=(Math.round(m*10)/10).toFixed(1);show(parseFloat(emi.value));})
+  .catch(function(){eo.textContent="We could not find those places. Please type the trip miles.";}).then(function(){eg.disabled=false;});
+});}
 })();
