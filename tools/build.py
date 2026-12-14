@@ -104,6 +104,8 @@ def footer():
 <div class="mbar"><a class="btn" href="tel:{TEL}">Call now</a><a class="btn alt" href="request-a-ride.html">Request a ride</a></div>
 <script src="config.js"></script>
 <script src="js/main.js" defer></script>
+<script src="js/fare-core.js" defer></script>
+<script src="js/fare-widget.js" defer></script>
 </body></html>
 '''
 
@@ -195,6 +197,32 @@ home += f'''<section class="hero"><div class="wrap"><div>
 <article class="card">{ico("plane")}<h3>Airport transfers</h3><p>Scheduled trips between Falmouth, Woods Hole and the Upper Cape and Cape Cod Gateway Airport in Hyannis, Boston Logan and Providence T.F. Green.</p><a class="more" href="airport-transfers.html">Airport transfer details &rarr;</a></article>
 <article class="card">{ico("box")}<h3>Courier &amp; delivery</h3><p>Same-day runs for documents, parcels, catering orders and forgotten items, including drop-offs at the ferry terminal for travelers.</p><a class="more" href="courier-delivery.html">Courier details &rarr;</a></article>
 </div></div></section>
+<section class="sky-bg" id="fare-estimate" aria-labelledby="fare-estimate-title"><div class="wrap"><div class="sec-head"><h2 id="fare-estimate-title">Fare estimate</h2><p>Enter your pickup and drop-off address to see an estimated fare for your trip.</p></div>
+      <form class="fe-card" data-fare-estimator novalidate>
+        <div class="fe-grid">
+          <div class="fe-field">
+            <label for="fe-pickup">Pickup address</label>
+            <input id="fe-pickup" data-fe-pickup type="text" autocomplete="street-address" placeholder="e.g. 100 Ter Heun Dr, Falmouth, MA" enterkeyhint="next">
+            <button type="button" class="fe-locate" data-fe-locate>&#9678; Use my location</button>
+          </div>
+          <div class="fe-field">
+            <label for="fe-dropoff">Drop-off address</label>
+            <input id="fe-dropoff" data-fe-dropoff type="text" autocomplete="off" placeholder="e.g. Woods Hole ferry terminal, Woods Hole, MA" enterkeyhint="go">
+          </div>
+        </div>
+        <div class="fe-field fe-manual" data-fe-manual hidden>
+          <label for="fe-miles">Trip distance in miles</label>
+          <input id="fe-miles" data-fe-miles type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 4">
+        </div>
+        <label class="fe-check"><input type="checkbox" data-fe-discount> <span>Transportation insecurity discount (25% off)</span></label>
+        <div class="fe-actions"><button type="submit" class="btn  fe-go" data-fe-go>Get estimate</button></div>
+        <p class="fe-status" data-fe-status role="status" aria-live="polite"></p>
+        <div class="fe-result" data-fe-result aria-live="polite" hidden></div>
+        <p class="fe-fine">Estimate only; final fare by meter. Addresses are looked up with OpenStreetMap.</p>
+      </form>
+    </div>
+  </section>
+
 <section class="alt-bg"><div class="wrap"><div class="sec-head"><h2>How it works</h2></div>
 <ol class="steps"><li><h3>Tell us the trip</h3><p>Use the form or call {PH}. Give us pickup, drop-off, date, and your ferry or flight if you have one.</p></li>
 <li><h3>We confirm</h3><p>We call or text to confirm availability, pickup time and fare.</p></li>

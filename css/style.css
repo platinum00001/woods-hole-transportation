@@ -88,3 +88,28 @@ textarea{min-height:100px;resize:vertical}input:focus,select:focus,textarea:focu
 @media(max-width:760px){.mbar{display:flex}}
 .prose{max-width:46em}.prose h2{margin-top:2rem;font-size:1.6rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* fare estimator (address to address) */
+.fe-card{background:var(--fe-bg,#fff);border:1px solid var(--fe-line,#dfe5ea);border-radius:var(--fe-radius,14px);padding:26px;max-width:760px;margin:0 auto;box-shadow:0 10px 30px -18px rgba(11,37,69,.4);display:grid;gap:16px;text-align:left}
+.fe-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fe-field{display:flex;flex-direction:column;gap:6px}
+.fe-field label{font-weight:700}
+.fe-locate{align-self:flex-start;background:none;border:0;padding:6px 2px;font:inherit;font-size:.9rem;font-weight:700;color:var(--fe-accent,#0e6f93);cursor:pointer;text-decoration:underline;min-height:36px}
+.fe-check{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}
+.fe-check input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--fe-accent,#0e6f93)}
+.fe-actions{display:flex}
+.fe-go{min-width:180px}
+.fe-status{margin:0;font-weight:600;min-height:0}
+.fe-status:empty{display:none}
+.fe-status.err{color:#8a4b00}
+.fe-result{background:var(--fe-tint,#e6f3f8);border-radius:14px;padding:16px 18px}
+.fe-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
+.fe-now{font-size:2.4rem;line-height:1;font-weight:800;color:var(--fe-strong,#0b2545)}
+.fe-was{font-size:1.4rem;opacity:.7}
+.fe-lbl{font-size:.95rem;opacity:.8}
+.fe-result p{margin:8px 0 0}
+.fe-disc{font-weight:700;color:#1f7a3a}
+.fe-note,.fe-fine{font-size:.88rem;opacity:.8}
+.fe-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:640px){.fe-grid{grid-template-columns:1fr}.fe-card{padding:20px 16px}.fe-go{width:100%}}
+.fe-card [hidden]{display:none!important}
